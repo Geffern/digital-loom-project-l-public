@@ -1,0 +1,5 @@
+configuration,orchestrator,specialists,specialist_documents,tools,reported_success_percent,reported_delta_pp
+Full system,yes,yes,yes,yes,100.00,0.00
+Without tools,yes,yes,yes,no,83.33,-16.67
+Without specialist documents,yes,yes,no,yes,86.67,-13.33
+Orchestrator only,yes,no,no,no,36.67,-63.33

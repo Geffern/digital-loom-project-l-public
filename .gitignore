@@ -1,0 +1,48 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+users.txt
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# JavaScript
+node_modules/
+dist/
+build/
+coverage/
+
+# Agent runtime and local case stores
+.mda/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+users.json
+*.egg-info/
+.langgraph_api/
+
+# Generated artifacts and local scratch work
+tmp/
+/output/*
+!/output/.gitkeep
+.codex/
+.agents/
+
+# Editor and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

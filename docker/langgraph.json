@@ -1,0 +1,9 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "agent": "./mass_assistant/agent.py:make_graph"
+  },
+  "http": {
+    "app": "./mass_assistant/privacy.py:app"
+  }
+}

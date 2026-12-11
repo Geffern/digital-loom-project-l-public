@@ -1,0 +1,41 @@
+# The only host port is the website's loopback listener. Terminate HTTPS at the reverse proxy.
+services:
+  app:
+    ports: !reset []
+  web:
+    image: ${COMPOSE_PROJECT_NAME:-project-l}-app:local
+    build:
+      context: .
+      target: runtime
+    init: true
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://project_l@db:5432/project_l
+      PGPASSWORD: ${DOCKER_DB_PASSWORD:?Set DOCKER_DB_PASSWORD in .env}
+      AGENT_API_URL: http://app:2024
+      WEB_ORIGIN: ${WEB_ORIGIN:?Set WEB_ORIGIN to the public HTTPS URL or test loopback origin}
+      WEB_SESSION_SECRET: ${WEB_SESSION_SECRET:?Set a randomly generated WEB_SESSION_SECRET}
+      WEB_INVITE_CODE: ${WEB_INVITE_CODE:-}
+      WEB_PROXY_IP: ${WEB_PROXY_IP:-}
+    depends_on:
+      app:
+        condition: service_healthy
+    command:
+      - python
+      - -m
+      - uvicorn
+      - mass_assistant.web.server:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+      - --no-proxy-headers
+      - --no-access-log
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s

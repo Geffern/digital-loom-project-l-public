@@ -1,0 +1,7 @@
+services:
+  db:
+    ports:
+      - "127.0.0.1:${EVAL_DB_PORT:-25432}:5432"
+  db-init:
+    volumes: !override
+      - "${EVAL_FIXTURE_DIR:?Set a unique path under ./output for the isolated demo login export}:/demo-output"

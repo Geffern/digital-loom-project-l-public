@@ -1,0 +1,37 @@
+services:
+  web:
+    environment:
+      WEB_PROXY_IP: 10.191.66.2
+    ports: !reset []
+    networks:
+      default: {}
+      edge:
+        ipv4_address: 10.191.66.3
+  proxy:
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    restart: unless-stopped
+    environment:
+      WEB_ORIGIN: ${WEB_ORIGIN:?Set WEB_ORIGIN to the public HTTPS URL}
+    depends_on:
+      web:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      edge:
+        ipv4_address: 10.191.66.2
+
+networks:
+  edge:
+    ipam:
+      config:
+        - subnet: 10.191.66.0/29
+
+volumes:
+  caddy_data:
+  caddy_config:

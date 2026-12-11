@@ -1,0 +1,10 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "agent": "./mass_assistant/agent.py:make_graph",
+    "renewal_timeout_fixture": "./evals/timeout_fixture.py:make_graph"
+  },
+  "http": {
+    "app": "./mass_assistant/privacy.py:app"
+  }
+}

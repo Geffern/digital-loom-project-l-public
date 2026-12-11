@@ -1,0 +1,124 @@
+name: project-l
+
+x-database-environment: &database-environment
+  DATABASE_URL: postgresql://project_l@db:5432/project_l
+  PGPASSWORD: ${DOCKER_DB_PASSWORD:?Set DOCKER_DB_PASSWORD in .env; see docs/docker.md}
+
+x-app-build: &app-build
+  context: .
+  target: runtime
+
+services:
+  db:
+    image: ${DOCKER_POSTGRES_IMAGE:-postgres:17-bookworm@sha256:665dc7b37ac52a17e298511414c21d23ffa4e6a6ef6225b3e5d59c7afb35e994}
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD: ${DOCKER_POSTGRES_PASSWORD:?Set DOCKER_POSTGRES_PASSWORD in .env; see docs/docker.md}
+      PROJECT_L_DB_PASSWORD: ${DOCKER_DB_PASSWORD:?Set DOCKER_DB_PASSWORD in .env; see docs/docker.md}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres-init.sh:/docker-entrypoint-initdb.d/10-project-l.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  db-init:
+    image: ${COMPOSE_PROJECT_NAME:-project-l}-app:local
+    build: *app-build
+    init: true
+    user: "0:0"
+    environment:
+      <<: *database-environment
+      DEMO_LOGIN_PASSWORD: ${DEMO_LOGIN_PASSWORD:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        python -m mass_assistant init
+        python -m mass_assistant seed-demo-logins --credentials-file /demo-output/demo-users.json
+    volumes:
+      - ./output:/demo-output
+    restart: "no"
+
+  app:
+    image: ${COMPOSE_PROJECT_NAME:-project-l}-app:local
+    build: *app-build
+    init: true
+    restart: unless-stopped
+    environment:
+      <<: *database-environment
+      LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
+      LLM_MODEL: ${LLM_MODEL:-gemma4:12b}
+      OLLAMA_BASE_URL: ${DOCKER_OLLAMA_BASE_URL:-http://ollama:11434}
+      OLLAMA_NUM_CTX: ${OLLAMA_NUM_CTX:-32768}
+      OLLAMA_THINK: ${OLLAMA_THINK:-true}
+      OLLAMA_REQUEST_TIMEOUT: ${OLLAMA_REQUEST_TIMEOUT:-180}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      LANGSMITH_API_KEY: ${LANGSMITH_API_KEY:-}
+      LANGSMITH_TRACING: ${LANGSMITH_TRACING:-true}
+      DEMO_LOGIN_PASSWORD: ${DEMO_LOGIN_PASSWORD:-}
+      AUTH_PORTAL_HOST: 0.0.0.0
+      AUTH_PORTAL_PORT: "8501"
+      AUTH_PORTAL_PUBLIC_URL: http://127.0.0.1:${DOCKER_PORTAL_PORT:-8501}
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:${DOCKER_API_PORT:-2024}:2024"
+      - "127.0.0.1:${DOCKER_PORTAL_PORT:-8501}:8501"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - langgraph_data:/app/.langgraph_api
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:2024/ok', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  ollama:
+    image: ${DOCKER_OLLAMA_IMAGE:-ollama/ollama@sha256:910d0d8107b538fb0894e63163eb195de0cc7aefcbc666dc62d3b18f71124592}
+    restart: unless-stopped
+    volumes:
+      - ollama_data:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  test:
+    profiles: ["test"]
+    build:
+      context: .
+      target: test
+    init: true
+    environment:
+      <<: *database-environment
+      TEST_DATABASE_URL: postgresql://project_l@db:5432/project_l_test
+      LANGSMITH_TRACING: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  langgraph_data:
+  ollama_data:

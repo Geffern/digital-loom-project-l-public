@@ -1,0 +1,4 @@
+run_id,tester_model,judge_model,passed,failed,total,pass_percent
+local-gemma-initial,gemma4:12b,qwen3.5:9b,29,1,30,96.67
+local-gemma-final,gemma4:12b,qwen3.5:9b,30,0,30,100.00
+hosted-luna,gpt-6-luna,qwen3.5:9b,30,0,30,100.00

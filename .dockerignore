@@ -1,0 +1,21 @@
+# Only application/build/test inputs enter the image context.
+**
+!pyproject.toml
+!uv.lock
+!mass_assistant/
+!mass_assistant/**
+!docker/
+!docker/langgraph.json
+!tests/
+!tests/**
+**/__pycache__/
+**/*.py[cod]
+**/.langgraph_api/
+**/.env
+**/.env.*
+**/*.log
+**/*.db
+**/*.sqlite*
+**/users.json
+**/*.pem
+**/*.key

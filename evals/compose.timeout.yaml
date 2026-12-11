@@ -1,0 +1,5 @@
+services:
+  app:
+    volumes:
+      - ./evals/timeout_fixture.py:/app/evals/timeout_fixture.py:ro
+      - ./evals/langgraph.timeout.json:/app/langgraph.docker.json:ro

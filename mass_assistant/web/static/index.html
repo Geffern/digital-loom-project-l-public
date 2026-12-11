@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Ask about Massachusetts services and try a simulated driver’s license renewal.">
+  <title>Massachusetts Resident Assistant | Project L</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="page-width masthead-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span>Project L</span>
+      </div>
+      <span class="masthead-label">Digital Loom</span>
+      <span class="demo-label"><span aria-hidden="true"></span>Interactive demo</span>
+    </div>
+  </header>
+
+  <main class="page-width" id="main">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">Massachusetts<br class="desktop-break"> Resident Assistant</h1>
+      <p>Ask about Massachusetts services or try a simulated driver’s license renewal.</p>
+    </section>
+
+    <div class="status-stack">
+      <div class="notice notice-error" id="error" role="alert" tabindex="-1" hidden></div>
+      <div class="notice" id="connection" hidden>
+        <p id="connection-text"></p>
+        <button class="button button-secondary" id="connection-retry" type="button">Retry</button>
+      </div>
+      <div class="notice" id="startup" role="status" hidden></div>
+    </div>
+    <noscript><p class="notice">Enable JavaScript to use the interactive demo.</p></noscript>
+
+    <section class="access-card panel" id="access-card" aria-labelledby="access-title" hidden>
+      <h2 id="access-title">Enter your invite code</h2>
+      <p>This demo session requires an invite code.</p>
+      <form id="access-form" method="post" action="/api/access">
+        <label for="access-code">Invite code</label>
+        <div class="access-controls">
+          <input id="access-code" name="code" type="password" required autocomplete="off" maxlength="256">
+          <button class="button button-primary" id="access-submit" type="submit">Continue</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="workspace" id="workspace" hidden>
+      <section class="chat panel" aria-labelledby="chat-title">
+        <header class="chat-header">
+          <div class="chat-heading">
+            <span class="assistant-mark" aria-hidden="true">✦</span>
+            <h2 id="chat-title">Resident chat</h2>
+          </div>
+          <span class="message-budget" id="message-budget"></span>
+        </header>
+
+        <div class="chat-content" id="chat-content" tabindex="0" aria-label="Conversation">
+          <div class="history" id="history" role="log" aria-label="Messages"></div>
+          <section class="outcome review" id="review-card" aria-labelledby="review-title" hidden>
+            <h3 id="review-title" tabindex="-1">Review your renewal</h3>
+            <p>Check the details before you approve this simulated renewal.</p>
+            <dl class="details" id="review-details"></dl>
+            <div class="review-actions">
+              <button class="button button-primary" id="approve" type="button">Approve renewal</button>
+              <button class="button button-secondary" id="reject" type="button">Reject</button>
+            </div>
+          </section>
+          <section class="outcome receipt" id="receipt-card" aria-labelledby="receipt-title" hidden>
+            <h3 id="receipt-title" tabindex="-1">Simulated renewal receipt</h3>
+            <dl class="details" id="receipt-details"></dl>
+          </section>
+        </div>
+
+        <div class="composer-area">
+          <p class="chat-status" id="chat-status" role="status" hidden></p>
+          <form class="composer" id="chat-form" method="post" action="/api/chat">
+            <label class="sr-only" for="chat-input">Your message</label>
+            <textarea id="chat-input" name="message" rows="2" enterkeyhint="send" placeholder="Ask about Massachusetts services…" aria-describedby="composer-note" required></textarea>
+            <button class="button button-primary send" id="send" type="submit">Send <span aria-hidden="true">↑</span></button>
+          </form>
+          <p class="composer-note" id="composer-note">Use synthetic information only. Keep real personal details out of this chat.</p>
+        </div>
+      </section>
+
+      <aside class="sidebar" aria-label="Demo controls and suggested messages">
+        <section class="panel sidebar-panel" aria-labelledby="account-title">
+          <div class="sidebar-heading">
+            <h2 id="account-title">Demo account</h2>
+            <span class="account-status" id="account-status"><span aria-hidden="true"></span><span id="account-status-label">Guest</span></span>
+          </div>
+          <div id="guest-card">
+            <p>Start with a synthetic account to check a license or try a renewal.</p>
+            <button class="button button-primary full-width" id="demo-sign-in" type="button">Start a demo session <span aria-hidden="true">↗</span></button>
+            <details class="manual" id="manual-sign-in">
+              <summary>Use demo credentials</summary>
+              <form id="sign-in-form" method="post" action="/api/sign-in">
+                <label for="email">Demo email</label>
+                <input id="email" name="email" type="email" placeholder="name@example.test" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+                <label for="password">Demo password</label>
+                <input id="password" name="password" type="password" autocomplete="off" required>
+                <button class="button button-secondary full-width" id="sign-in" type="submit">Sign in</button>
+              </form>
+            </details>
+          </div>
+          <div id="signed-in-card" hidden>
+            <p>Use the suggested messages to check and renew your demo license.</p>
+            <button class="button button-secondary full-width" id="sign-out" type="button">Sign out</button>
+          </div>
+        </section>
+
+        <section class="panel sidebar-panel" aria-labelledby="suggestions-title">
+          <h2 id="suggestions-title">Suggested messages</h2>
+          <div class="suggestions" id="suggestions"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="page-width footer">
+    <span>Project L · Digital Loom</span>
+    <span>Independent demonstration with synthetic records.</span>
+  </footer>
+</body>
+</html>

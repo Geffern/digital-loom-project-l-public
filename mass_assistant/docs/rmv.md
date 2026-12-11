@@ -1,0 +1,14 @@
+# Massachusetts Registry of Motor Vehicles
+
+Use this reference for public questions about Massachusetts passenger and motorcycle license renewals. Ask which state issued the license when the jurisdiction is unclear. For current requirements and official transactions, direct residents to the [RMV renewal guide](https://www.mass.gov/how-to/renew-your-real-or-standard-passenger-class-d-or-motorcycle-class-m-drivers-license).
+
+## Renewal routes
+
+- Eligible residents renewing an existing Massachusetts Standard or REAL ID Class D or M license can ordinarily use the online service linked from the [RMV renewal guide](https://www.mass.gov/how-to/renew-your-real-or-standard-passenger-class-d-or-motorcycle-class-m-drivers-license). The official service uses a MyMassGov personal account. A Standard-to-REAL-ID upgrade can start online and must be completed in person with the required documents. Limited-term credentials and renewals without a Social Security number require an in-person appointment. Review the [REAL ID guide](https://www.mass.gov/info-details/real-id-in-massachusetts) and [identification requirements](https://www.mass.gov/info-details/massachusetts-identification-id-requirements) for the applicable documents.
+- Drivers age 75 and older renew in person by appointment. They can satisfy the vision requirement with an on-site screening or an accepted vision certificate. Eligible AAA members can use a participating AAA location. [Older-driver renewal guidance](https://www.mass.gov/info-details/massachusetts-rmv-information-for-older-drivers) · [RMV medical standards](https://www.mass.gov/info-details/medical-standards-for-passenger-class-d-and-motorcycle-class-m-drivers-licenses)
+- The usual renewal window opens one year before expiration. A credential that expired more than two years ago requires a learner's permit exam and road test. A suspension, revocation, or an outstanding obligation can prevent renewal. Resolve the underlying issue through the official service before proceeding. [RMV renewal guide](https://www.mass.gov/how-to/renew-your-real-or-standard-passenger-class-d-or-motorcycle-class-m-drivers-license) · [Official status check](https://www.mass.gov/how-to/check-the-status-of-your-drivers-license-or-massachusetts-id-mass-id)
+- The RMV lists $50 for a typical Class D or M license renewal. Fees and eligibility can change. Check the [official fee schedule](https://www.mass.gov/info-details/massachusetts-registry-of-motor-vehicles-fees) for the current amount and exceptions.
+
+## Demo behavior
+
+Public guidance is available to guests. Sign-in for the demo uses synthetic resident accounts. The demo's mock backend checks session, ownership, eligibility, and approval of the saved draft before a simulated renewal. Official RMV services handle real account status, payment, and renewal.
